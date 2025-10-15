@@ -1,0 +1,81 @@
+
+<form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+    <div style="display: flex; gap: 16px;">
+
+        <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input id="firstName" formControlName="firstName" class="form-control" placeholder="Enter first name" />
+            <div *ngIf="employeeForm?.get('firstName')?.invalid && employeeForm?.get('firstName')?.touched" class="error">
+                <small *ngIf="employeeForm?.get('firstName')?.hasError('required')">First Name is required.</small>
+                <small *ngIf="employeeForm?.get('firstName')?.hasError('minlength')">First Name must be at least 2
+                    characters long.</small>
+            </div>
+        </div>
+    
+        <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input id="lastName" formControlName="lastName" class="form-control" placeholder="Enter last name" />
+            <div *ngIf="employeeForm?.get('lastName')?.invalid && employeeForm?.get('lastName')?.touched" class="error">
+                <small *ngIf="employeeForm?.get('lastName')?.hasError('required')">Last Name is required.</small>
+                <small *ngIf="employeeForm?.get('lastName')?.hasError('minlength')">Last Name must be at least 2 characters
+                    long.</small>
+            </div>
+        </div>
+    </div>
+    <div style="display: flex; gap: 16px;">
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" formControlName="email" type="email" class="form-control" placeholder="Enter email" />
+            <div *ngIf="employeeForm?.get('email')?.invalid && employeeForm?.get('email')?.touched" class="error">
+                <small *ngIf="employeeForm?.get('email')?.hasError('required')">Email is required.</small>
+                <small *ngIf="employeeForm?.get('email')?.hasError('email')">Please enter a valid email address.</small>
+            </div>
+        </div>
+    
+        <div class="form-group">
+            <label for="departmentId">Department</label>
+            <select id="departmentId" formControlName="departmentId" class="form-control">
+                <option [value]="null" disabled>Select Department</option>
+                <option *ngFor="let dept of departments()" [value]="dept.departmentId">
+                    {{ dept.departmentName }}
+                </option>
+            </select>
+    
+            <div *ngIf="employeeForm.get('departmentId')?.invalid && employeeForm.get('departmentId')?.touched" class="error">
+                <small *ngIf="employeeForm.get('departmentId')?.hasError('required')">Department is required.</small>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <label for="salary">Salary</label>
+        <input id="salary" formControlName="salary" type="number" class="form-control" placeholder="Enter salary" />
+        <div *ngIf="employeeForm?.get('salary')?.invalid && employeeForm.get('salary')?.touched" class="error">
+            <small *ngIf="employeeForm?.get('salary')?.hasError('required')">Salary is required.</small>
+            <small *ngIf="employeeForm?.get('salary')?.hasError('min')">Salary must be a positive number.</small>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 16px;">
+        <div class="form-group">
+            <label for="dateOfJoining">Date of Joining</label>
+            <input id="dateOfJoining" formControlName="dateOfJoining" type="date" class="form-control" />
+            <div *ngIf="employeeForm?.get('dateOfJoining')?.invalid && employeeForm.get('dateOfJoining')?.touched"
+                class="error">
+                <small *ngIf="employeeForm?.get('dateOfJoining')?.hasError('required')">Date of Joining is required.</small>
+            </div>
+        </div>
+    
+        <div class="form-group">
+            <label for="isActive">Is Active?</label>
+            <input id="isActive" formControlName="isActive" type="checkbox" class="form-control" />
+        </div>
+    </div>
+
+
+    <button type="submit" [disabled]="employeeForm.invalid" class="btn btn-primary">Submit</button>
+</form>
+<p-toast />

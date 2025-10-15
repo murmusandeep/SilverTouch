@@ -1,0 +1,17 @@
+<div class="employee-container">
+  <div class="employee-card" *ngFor="let employee of EmpWithProjectCount()">
+    <div class="card-header">
+      <h3>{{ employee.firstName }} {{ employee.lastName }}</h3>
+      <p class="department-name">{{ employee.departmentName }}</p>
+    </div>
+    <div class="card-body">
+      <div class="employee-info">
+        <p><strong>Email:</strong> {{ employee.email }}</p>
+        <p><strong>Projects:</strong> {{ employee.projectCount }}</p>
+      </div>
+      <!-- <div class="action-buttons">
+        <button class="btn btn-view">View Details</button>
+      </div> -->
+    </div>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<div style="max-width: 80%; margin-inline: auto; display: flex; flex-direction: column;">
+
+
+
+  <p-select style="margin-left: auto;" [options]="departments()" [(ngModel)]="selectedDept" optionLabel="departmentName"
+    placeholder="Select Department" (onChange)="filterByDepartment()">
+  </p-select>
+
+
+<p-table [value]="filteredEmployees()" [paginator]="true" [rows]="5" [tableStyle]="{ 'min-width': '50rem' }"
+  [rowsPerPageOptions]="[5, 10, 20]">
+  <!-- Table Header -->
+  <ng-template pTemplate="header">
+    <tr>
+      <!-- <th>Employee ID</th> -->
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Email</th>
+      <th>Department</th>
+      <th>Salary</th>
+      <th>Date of Joining</th>
+      <th>Assigned Projects</th>
+      <th>Status</th>
+    </tr>
+  </ng-template>
+
+  <!-- Table Body -->
+  <ng-template pTemplate="body" let-employee>
+    <tr>
+      <!-- <td>{{ employee.employeeId }}</td> -->
+      <td>{{ employee.firstName }}</td>
+      <td>{{ employee.lastName }}</td>
+      <td>{{ employee.email }}</td>
+      <td>{{ employee.departmentName }}</td>
+      <td>{{ employee.salary | currency }}</td>
+      <td>{{ employee.dateOfJoiningFormatted }}</td>
+      <td>{{ employee.assignedProjects || 'None' }}</td>
+      <td>{{ employee.isActive ? 'Active' : 'Inactive' }}</td>
+    </tr>
+  </ng-template>
+</p-table>
+</div>
+
+<p-toast />
